@@ -11,7 +11,7 @@ $activePage = $activePage ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
 
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 
 <body>
@@ -30,6 +30,7 @@ $activePage = $activePage ?? '';
                 <li><a href="index.php#skills">Skills</a></li>
                 <li><a href="index.php#projects">Projects</a></li>
                 <li><a href="index.php#contact">Contact</a></li>
+                <li><a href="admin.php" class="admin-nav-link">Admin</a></li>
             </ul>
 
         </nav>

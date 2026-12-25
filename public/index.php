@@ -341,6 +341,12 @@ require_once __DIR__ . '/../includes/header.php';
 
                             <?php endif; ?>
 
+                            <?php if (!empty($item['project_url'])): ?>
+                                <a href="<?= e($item['project_url']) ?>" class="project-link" target="_blank" rel="noopener noreferrer">
+                                    View Project
+                                </a>
+                            <?php endif; ?>
+
                             <span class="project-status">
                                 <?= $item['end_date'] ? 'Completed' : 'Ongoing' ?>
                             </span>

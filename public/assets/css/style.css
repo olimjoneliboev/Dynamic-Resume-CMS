@@ -411,6 +411,21 @@ button:disabled {
   margin-bottom: 20px;
 }
 
+.project-link {
+  display: inline-block;
+  margin-top: auto;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: bold;
+  transition: color var(--transition);
+}
+
+.project-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 .project-status {
   display: inline-block;
   margin-top: auto;
