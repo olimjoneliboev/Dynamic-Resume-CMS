@@ -35,16 +35,17 @@ CREATE TABLE `resume_entries` (
   `organization` varchar(120) NOT NULL,
   `start_date` date NOT NULL,
   `end_date` date DEFAULT NULL,
-  `description` text NOT NULL
+  `description` text NOT NULL,
+  `project_url` varchar(2048) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `resume_entries`
 --
 
-INSERT INTO `resume_entries` (`id`, `user_id`, `entry_type`, `title`, `organization`, `start_date`, `end_date`, `description`) VALUES
-(1, 1, 'education', 'Computer Science & Artificial Intelligence', 'Dong-eui University', '2025-03-01', NULL, 'Currently pursuing studies in Computer Science and Artificial Intelligence, developing academic foundations in programming, object-oriented programming, data structures, web development, databases, and mathematical concepts related to computing.'),
-(2, 1, 'project', 'Hospital Scheduling System', 'Academic Project', '2026-11-01', NULL, 'A C++ hospital management application featuring appointment scheduling and patient management.');
+INSERT INTO `resume_entries` (`id`, `user_id`, `entry_type`, `title`, `organization`, `start_date`, `end_date`, `description`, `project_url`) VALUES
+(1, 1, 'education', 'Computer Science & Artificial Intelligence', 'Dong-eui University', '2025-03-01', NULL, 'Currently pursuing studies in Computer Science and Artificial Intelligence, developing academic foundations in programming, object-oriented programming, data structures, web development, databases, and mathematical concepts related to computing.', NULL),
+(2, 1, 'project', 'Hospital Scheduling System', 'Academic Project', '2026-11-01', NULL, 'A C++ hospital management application featuring appointment scheduling and patient management.', NULL);
 
 -- --------------------------------------------------------
 
