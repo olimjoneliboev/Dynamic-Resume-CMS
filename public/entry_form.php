@@ -16,7 +16,8 @@ $entry = [
     'organization' => '',
     'start_date' => '',
     'end_date' => '',
-    'description' => ''
+    'description' => '',
+    'project_url' => ''
 ];
 
 // Check whether an entry ID was provided.
@@ -69,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $entry['start_date'] = $_POST['start_date'] ?? '';
         $entry['end_date'] = $_POST['end_date'] ?? '';
         $entry['description'] = trim($_POST['description'] ?? '');
+        $entry['project_url'] = trim($_POST['project_url'] ?? '');
 
         // Validate entry type.
         $allowedTypes = ['experience', 'education', 'project'];
@@ -95,6 +97,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (strlen($entry['description']) > 10000) {
 
             $error = 'Description must not exceed 10,000 characters.';
+
+        } elseif (
+            $entry['entry_type'] === 'project' &&
+            $entry['project_url'] !== '' &&
+            (
+                strlen($entry['project_url']) > 2048 ||
+                filter_var($entry['project_url'], FILTER_VALIDATE_URL) === false ||
+                !in_array(
+                    strtolower((string) parse_url($entry['project_url'], PHP_URL_SCHEME)),
+                    ['http', 'https'],
+                    true
+                )
+            )
+        ) {
+
+            $error = 'Please enter a valid HTTP or HTTPS project URL.';
 
         } else {
 
@@ -137,6 +155,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ? $entry['end_date']
                     : null;
 
+                $projectUrlValue = (
+                    $entry['entry_type'] === 'project' &&
+                    $entry['project_url'] !== ''
+                ) ? $entry['project_url'] : null;
+
                 try {
 
                     if ($isEditing && $entryId !== null) {
@@ -150,7 +173,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 organization = :organization,
                                 start_date = :start_date,
                                 end_date = :end_date,
-                                description = :description
+                                description = :description,
+                                project_url = :project_url
                             WHERE id = :id AND user_id = :user_id
                         ");
 
@@ -161,6 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'start_date' => $entry['start_date'],
                             'end_date' => $endDateValue,
                             'description' => $entry['description'],
+                            'project_url' => $projectUrlValue,
                             'id' => $entryId,
                             'user_id' => $_SESSION['user_id']
                         ]);
@@ -176,7 +201,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 organization,
                                 start_date,
                                 end_date,
-                                description
+                                description,
+                                project_url
                             )
                             VALUES (
                                 :user_id,
@@ -185,7 +211,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 :organization,
                                 :start_date,
                                 :end_date,
-                                :description
+                                :description,
+                                :project_url
                             )
                         ");
 
@@ -196,7 +223,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             'organization' => $entry['organization'],
                             'start_date' => $entry['start_date'],
                             'end_date' => $endDateValue,
-                            'description' => $entry['description']
+                            'description' => $entry['description'],
+                            'project_url' => $projectUrlValue
                         ]);
                     }
 
@@ -329,6 +357,20 @@ require_once __DIR__ . '/../includes/header.php';
                         </small>
 
                     </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="project_url">Project URL (optional)</label>
+
+                    <input type="url" id="project_url" name="project_url" class="form-control"
+                        maxlength="2048" value="<?= e($entry['project_url'] ?? '') ?>"
+                        placeholder="https://github.com/username/project">
+
+                    <small class="form-help">
+                        For project entries, add a GitHub repository, live demo, or another external link.
+                    </small>
 
                 </div>
 
