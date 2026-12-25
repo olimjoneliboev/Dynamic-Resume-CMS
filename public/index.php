@@ -130,6 +130,10 @@ require_once __DIR__ . '/../includes/header.php';
                     <a href="#contact" class="btn btn-secondary">
                         Contact Me
                     </a>
+
+                    <a href="admin.php" class="btn btn-secondary">
+                        Admin
+                    </a>
                 </div>
 
             </div>
@@ -339,6 +343,13 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?= nl2br(e($item['description'])) ?>
                                 </p>
 
+                            <?php endif; ?>
+
+                            <?php if (!empty($item['project_url'])): ?>
+                                <a href="<?= e($item['project_url']) ?>" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    View Project
+                                </a>
                             <?php endif; ?>
 
                             <span class="project-status">
